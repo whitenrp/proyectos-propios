@@ -1,0 +1,17 @@
+name: Proyecto-Personal
+services:
+# vendor es el que mueve todo (alberto)
+    Db:
+        image: postgres:15
+        restart: always
+        environment:
+            POSTGRES_USER: ${DB_USERNAME:-root}
+            POSTGRES_PASSWORD: ${DB_PASSWORD:-root}
+            POSTGRES_DB: ${DB_DATABASE:-infoempresa}
+        ports:
+            - "5432:5432"
+        volumes:
+            - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:
